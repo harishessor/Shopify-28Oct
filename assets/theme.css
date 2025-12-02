@@ -3161,7 +3161,8 @@ tr[onclick]:hover {
   border-width: var(--swatch-border-size);
   border-radius: var(--input-border-radius);
   min-width: 2.5rem;
-  color: rgb(var(--text-color) / .65);
+  /* color: rgb(var(--text-color) / .65); */
+  color: #8AB6BA;
   justify-content: center;
   align-items: center;
   column-gap: .875rem;
@@ -3175,7 +3176,8 @@ tr[onclick]:hover {
 
 :checked + .block-swatch, .block-swatch.is-selected {
   --swatch-disabled-strike-color: currentColor;
-  color: var(--text-color);
+  /* color: var(--text-color); */
+  color: #035c68;
   border-color: currentColor;
 }
 
@@ -8804,7 +8806,19 @@ price-list.price-list.price-list--product > sale-price {
 .product-card__actions.no-subscription {
     padding-bottom: 28px;
 }
-
+#yotpo-headline-reviews {
+  font-size: 42px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 58px;
+  color: #035c68;
+}
+.yotpo-head {
+  margin-top: 0 !important;
+}
+.yotpo-horizontal-pagination .yotpo-horizontal-pagination-container[data-v-1e4149f0] {
+  margin: 0 5px !important;
+}
 
 @media(max-width: 699px){
   .product-sticky-bar .selling-plan-info {

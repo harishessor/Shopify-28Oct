@@ -215,6 +215,127 @@ Supported variables
           {%- when 'separator' -%}
             <hr>
 
+          {%- when 'video-reels' -%}            
+
+            <div class="video-reels-lists">
+              {% for video_reel in product.metafields.custom.video_reels.value %}
+                {% assign video_file = video_reel.video_file.value %}
+                {% assign video_thumb = video_reel.video_thumbnail | image_url: width: 100 %}
+                {% assign video_poster = video_reel.video_thumbnail | img_url: 'master' %}
+                {% assign video_title = video_reel.video_title %}
+
+                <div class="video-reel-item"> 
+                  <a data-fancybox="reels" data-src="#video-{{ forloop.index0 }}" href="javascript:;" data-aspect-ratio="9 / 16">
+                    <div class="video-reel-thumb"> 
+                      <img src="{{ video_thumb }}"> 
+                      <span class="play_icon"> 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="22" viewBox="0 0 19 22" fill="none"><path d="M18.75 10.8253L8.87767e-07 21.6506L1.83415e-06 -8.19588e-07L18.75 10.8253Z" fill="white"/></svg> 
+                      </span> 
+                    </div> 
+                    <div class="video-reel-content"> 
+                        <span class="video-title">{{ video_title }}</span> 
+                    </div>
+                  </a>
+                  <div class="video_reel__popup" id="video-{{ forloop.index0 }}" style="display:none;">
+                    {{ video_file | video_tag: loop: false, autoplay: false, controls: false,  webkit-playsinline: true, playsinline: true,  poster: video_poster, class: 'reel_poster', muted: false, data-aspect-ratio:"9 / 16" }}
+                    <div class="video_overlay">
+                      <span class="reel_play"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="39" viewBox="0 0 34 39" fill="none"><path d="M33.75 19.4856L1.97945e-06 38.9712L3.68293e-06 2.33203e-05L33.75 19.4856Z" fill="white"/></svg></span>
+                      <span class="reel_mute">
+                        <svg class="icon_mute" fill="#fff" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="display: none;"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><defs><style>.cls-1{fill:none;}</style></defs><title>volume--mute--filled</title><polygon points="31 12.41 29.59 11 26 14.59 22.41 11 21 12.41 24.59 16 21 19.59 22.41 21 26 17.41 29.59 21 31 19.59 27.41 16 31 12.41"></polygon><path d="M18,30a1,1,0,0,1-.71-.3L9.67,22H3a1,1,0,0,1-1-1H2V11a1,1,0,0,1,1-1H9.67l7.62-7.7a1,1,0,0,1,1.41,0A1,1,0,0,1,19,3V29A1,1,0,0,1,18,30Z"></path><rect id="_Transparent_Rectangle_" data-name="&lt;Transparent Rectangle&gt;" class="cls-1" width="32" height="32"></rect></g></svg>
+                        <svg class="icon_unmute" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" style="display: block;"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><defs><style>.cls-3{fill:#fff;}.cls-4{fill:none;}</style></defs><title>volume--up--filled</title><path d="M27.16,8.08,25.63,9.37a10,10,0,0,1-.29,13.23L26.81,24a12,12,0,0,0,.35-15.88Z"></path><path d="M21.58,12a6,6,0,0,1-.18,7.94l1.47,1.36a8,8,0,0,0,.23-10.59Z"></path><path class="cls-3" d="M18,30a1,1,0,0,1-.71-.3L9.67,22H3a1,1,0,0,1-1-1H2V11a1,1,0,0,1,1-1H9.67l7.62-7.7a1,1,0,0,1,1.41,0A1,1,0,0,1,19,3V29A1,1,0,0,1,18,30Z"></path><rect id="_Transparent_Rectangle_" data-name="&lt;Transparent Rectangle&gt;" class="cls-4" width="32" height="32"></rect></g></svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+
+              {% comment %} 
+              {% for video_reel in product.metafields.custom.video_reels.value %}
+              
+              {% assign video_file = video_reel.video_file.value %}
+              {% assign video_thumb = video_reel.video_thumbnail | image_url: width: 600 %}
+              {% assign video_title = video_reel.video_title %}
+              {% assign loop_index = forloop.index0 %}
+              <div class="video-reel-item"> 
+                <a data-fancybox="gallery"
+                  data-src="#video-{{ loop_index }}" 
+                  href="javascript:;"
+                  class="video-reel-thumb"
+                  data-aspect-ratio="9 / 16"
+                >
+                  
+                  <div class="video-reel-thumb-inner"> 
+                    <img src="{{ video_thumb }}" alt="{{ video_title }}" loading="lazy"> 
+                    <span class="play_icon"> 
+                      <svg xmlns="http://www.w3.org/2000/svg" width="19" height="22" viewBox="0 0 19 22" fill="none"><path d="M18.75 10.8253L8.87767e-07 21.6506L1.83415e-06 -8.19588e-07L18.75 10.8253Z" fill="white"/></svg> 
+                    </span> 
+                  </div> 
+
+                  <div class="video-reel-content"> 
+                    <span class="video-title">{{ video_title }}</span> 
+                  </div>
+                </a>
+              </div>
+
+              <div class="video_reel__popup" id="video-{{ loop_index }}" 
+                  style="display:none;"
+                >
+                
+                {% assign poster = video_reel.video_thumbnail | image_url: 'master' %}
+                <div class="media media--portrait custom-player-wrapper" style="max-width: 350px; margin: 0 auto;">
+                  
+                  <div class="video-mute-button" onclick="toggleMute('video-{{ loop_index }}', this)">
+                    <span class="volume-icon-unmuted">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <path d="M14 3.23v2.06c2.89.81 5 3.53 5 6.71s-2.11 5.9-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM16.5 12c0-1.77-.92-3.32-2.3-4.16v8.32c1.38-.83 2.3-2.38 2.3-4.16zM3 9v6h4l5 5V4L7 9H3z"/>
+                        </svg>
+                    </span>
+                    <span class="volume-icon-muted" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <path d="M16.5 12c0-1.77-.92-3.32-2.3-4.16v1.32l2.3 2.3c.01-.08.01-.16.01-.24zm-2.96 5.84l-2.08-2.08L10 17v-5.08l-4.48-4.48L3 9v6h3.6l3.4 3.4c.03-.02.07-.03.1-.05zM12 4L7 9H3v6h3.6l6.4 6.4V12.48l1.7-1.7c.07.25.13.5.18.77l1.77 1.77c-.05.16-.11.3-.18.45l2.3 2.3c.5-.8.8-1.7.8-2.65 0-3.21-2.19-5.91-5.18-6.74V3.25c4.01.91 7 4.49 7 8.75 0 1.25-.37 2.44-1.04 3.47l-2.07-2.08zm-7.66 1.84l.65.65 1.44 1.44L14 12.45v-2.15l-3.4-3.4L7.6 5.6H7V3z"/>
+                        </svg>
+                    </span>
+                </div>
+                
+                <div class="video-overlay-play-button" onclick="startVideo('video-{{ loop_index }}', this)"> 
+                  {% comment %} <img src="{{ video_thumb }}" alt="{{ video_title }}" loading="lazy" style="width: 100%; height: auto; display: block;">  {% endcomment %}
+                  
+                  <span class="play_icon-large-container">
+                      
+                      <span class="play-icon-visible">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="38" height="44" viewBox="0 0 19 22" fill="none"><path d="M18.75 10.8253L8.87767e-07 21.6506L1.83415e-06 -8.19588e-07L18.75 10.8253Z" fill="white"/></svg> 
+                      </span>
+                      
+                      <span class="pause-icon-hidden">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="white">
+                              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                          </svg>
+                      </span>
+                      
+                  </span>
+              </div>
+                {{ 
+                  video_file | video_tag: 
+                  loop: false, 
+                  autoplay: false, 
+                  controls: false,
+                  webkit-playsinline: true,
+                  playsinline: true, 
+                  poster: nil, 
+                  class: 'hero__vid',
+                  muted: false,
+                  data-aspect-ratio:"9 / 16"
+                }}
+              </div>
+              </div>
+            {% endfor %}
+            {% endcomment %}
+            </div>
+
+
+
+
+
           {%- when 'description' -%}
             {%- if product == blank -%}
               {%- assign product_description = 'general.on_boarding.product_description' | t -%}
@@ -423,10 +544,28 @@ Supported variables
               {%- assign carousel_id = 'product-offers-' | append: block.id -%}
 
               <div class="product-offers border" style="{% render 'surface', background: block.settings.background, text_color: block.settings.text_color, border_color: block.settings.border_color %}">
+
+                {%- if block.settings.stack_offers == false and offers_count > 1 -%}
+                <carousel-prev-button aria-controls="{{ carousel_id }}" class="scroll-carousel__prev">
+                  <button class="prev-next-button prev-next-button--prev" type="button" class="tap-area">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="5" height="8" viewBox="0 0 5 8" fill="none"><path d="M1.86667 4L4.93333 0.933333L4 -1.74846e-07L0 4L4 8L4.93333 7.06667L1.86667 4Z" fill="#035C68"/></svg>
+                  </button>
+                </carousel-prev-button>
+                {%- endif -%}
+
                 <scroll-carousel id="{{ carousel_id }}" class="product-offers__list {% if block.settings.stack_offers or offers_count == 1 %}product-offers__list--stack divide-y{% else %}product-offers__list--carousel scroll-area snap-x{% endif %}">
                   {{ offers_content }}
                 </scroll-carousel>
 
+                {%- if block.settings.stack_offers == false and offers_count > 1 -%}
+                <carousel-next-button aria-controls="{{ carousel_id }}" class="scroll-carousel__next">
+                  <button class="prev-next-button prev-next-button--next tap-area" type="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="5" height="8" viewBox="0 0 5 8" fill="none"><path d="M3.06693 4L0.000260353 0.933333L0.933594 -1.74846e-07L4.93359 4L0.933594 8L0.000260353 7.06667L3.06693 4Z" fill="#035C68"/></svg>
+                  </button>
+                </carousel-next-button>
+                {%- endif -%}
+
+                {% comment %}
                 {%- if block.settings.stack_offers == false and offers_count > 1 -%}
                   <carousel-navigation aria-controls="{{ carousel_id }}" class="page-dots">
                     {%- for i in (1..offers_count) -%}
@@ -436,6 +575,8 @@ Supported variables
                     {%- endfor -%}
                   </carousel-navigation>
                 {%- endif -%}
+                {% endcomment %}
+
               </div>
             {%- endif -%}
 
@@ -591,3 +732,4 @@ Supported variables
     {%- endform -%}
   {%- endunless -%}
 </safe-sticky>
+

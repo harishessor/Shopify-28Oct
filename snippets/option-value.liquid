@@ -73,6 +73,9 @@ Thumbnail specific parameters:
 -%}
 
 {%- capture id -%}option-value-{{ id_prefix }}-{{ section.id }}-{{ param_name }}-{{ value | handle }}{%- endcapture -%}
+{%- if sticky -%}
+  {% assign id = id | append: '-sticky' %}
+{%- endif -%}
 
 {%- liquid
   if type == 'swatch' or type == 'block' and show_swatch

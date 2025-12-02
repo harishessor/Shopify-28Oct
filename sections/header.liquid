@@ -39,6 +39,15 @@
       position: sticky;
       top: 0;
     }
+    #shopify-section-{{ section.id }}:hover {
+      z-index: 5;
+    }
+    .touched-nav #shopify-section-{{ section.id }} .secondary__header {
+      display: none;
+    }
+    .touched-nav #shopify-section-{{ section.id }} x-header {
+      row-gap: 0;
+    }
 
     .shopify-section--announcement-bar ~ #shopify-section-{{ section.id }} {
       top: calc(var(--announcement-bar-is-sticky, 0) * var(--announcement-bar-height, 0px));

@@ -93,7 +93,7 @@
                   {% if product.variants.size > 0 and block.settings.show_variants == true %}
                     {% for variant in product.variants  %}
                       {% capture output_buffer %}
-                        {%- render 'product-card-variant', product: variant,  position: forloop.index, hide_product_information: section.settings.hide_product_information, override_cta_text: section.settings.override_cta_text, custom_cta_text: section.settings.custom_cta_text, stacked: true -%}
+                        {%- render 'product-card-variant', product: variant, reveal: true, position: forloop.index, hide_product_information: section.settings.hide_product_information, override_cta_text: section.settings.override_cta_text, custom_cta_text: section.settings.custom_cta_text, stacked: true -%}
                       {% endcapture %}
                       {% if block.settings.fake_tag_filtering != 'none' %}
                         {% assign fake_variant_tag = variant.metafields.my_fields.fake_variant_tag.value %}
@@ -236,6 +236,12 @@
   }
   #shopify-section-{{ section.id }} .product-list .product-card:nth-of-type(n+7) {
     display: none;
+  }
+}
+@media(max-width: 480px){
+  .product-card__quick-add-button {
+    padding: .5rem 1.5rem;
+    width: auto;
   }
 }
 </style>

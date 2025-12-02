@@ -80,7 +80,12 @@
               {%- endif -%}
             {%- when 'heading' -%}
               {%- if block.settings.text != blank -%}
-                <p class="{{ block.settings.heading_tag }}" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+                <p class="{{ block.settings.heading_tag }}" {{ block.shopify_attributes }}>
+                  {{ block.settings.text }}
+                  {% if block.settings.vector != blank %}
+                    <img class="vector" src="{{ block.settings.vector | img_url:'master' }}">
+                  {% endif %}
+                </p>
               {%- endif -%}
             {%- when 'richtext' -%}
               {%- if block.settings.content != blank -%}
@@ -98,6 +103,20 @@
               {%- if block.settings.liquid != blank -%}
                 <div {{ block.shopify_attributes }}>
                   {{- block.settings.liquid -}}
+                </div>
+              {%- endif -%}
+            {%- when 'order-list' -%}
+              {%- if block.settings.list_heading != blank or block.settings.list_content != blank -%}
+                <div class="list__item" {{ block.shopify_attributes }}>
+                  <div class="list_number">
+                    {{ forloop.index0 }}
+                  </div>
+                  <div class="list_content">
+                    <h4 class="h4">{{ block.settings.list_heading }}</h4>
+                    <div class="rte">
+                      {{ block.settings.list_content }}
+                    </div>
+                  </div>
                 </div>
               {%- endif -%}
             {%- when 'link' -%}
@@ -137,6 +156,48 @@
 #shopify-section-{{ section.id }} .image-with-text .prose .button {
   min-width: 350px;
 }
+#shopify-section-{{ section.id }} .list__item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 40px !important;
+}
+#shopify-section-{{ section.id }} .list_number {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  padding: 6px 14px 10px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #035C68;
+  color: #fff;
+  border-radius: 100%;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+#shopify-section-{{ section.id }} .list_content h4 {
+  font-weight: 700;
+  line-height: 26px;
+}
+#shopify-section-{{ section.id }} .list_content {
+  margin: 0 !important;
+}
+#shopify-section-{{ section.id }} .list_content .rte {
+  margin: 5px 0 0;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 26px;
+}
+#shopify-section-{{ section.id }} .image-with-text > .prose p.h1 .vector {
+  transform: translate(10px, -40px);
+}
 
 @media(max-width: 880px) {
   #shopify-section-{{ section.id }} .custom-stats-grid {
@@ -144,8 +205,39 @@
   }
 }
 @media(max-width: 767px) {
-  #shopify-section-template--17586688065632__image_with_text_qxH9cK .image-with-text .prose .button {
+  #shopify-section-{{ section.id }} .image-with-text .prose .button {
     min-width: inherit;
+  }
+  #shopify-section-{{ section.id }} .list__item {
+    margin-top: 20px !important;
+    text-align: left;
+  }
+  #shopify-section-{{ section.id }} image-with-text.image-with-text--reverse {
+    flex-direction: column-reverse;
+    display: flex;
+    padding: 0 20px;
+  }
+  #shopify-section-{{ section.id }} image-with-text.image-with-text--reverse img {
+    margin: 0 auto;
+  }
+  #shopify-section-{{ section.id }} image-with-text .prose {
+    padding: 0;
+  }
+  #shopify-section-{{ section.id }} .list_content h4 {
+    font-size: 16px;
+  }
+  #shopify-section-{{ section.id }} .list_content .rte {
+    font-size: 14px;
+  }
+  #shopify-section-{{ section.id }} .list__item {
+    gap: 15px;
+  }
+  #shopify-section-{{ section.id }} .list_number {
+    width: 36px;
+    height: 36px;
+  }
+  #shopify-section-{{ section.id }} .image-with-text > .prose p.h1 .vector {
+    transform: translate(0px, -20px);
   }
 }
 </style>  
@@ -286,6 +378,11 @@
             }
           ],
           "default": "h1"
+        },
+        {
+          "type": "image_picker",
+          "id": "vector",
+          "label": "Vector"
         }
       ]
     },
@@ -309,6 +406,22 @@
           "type": "page",
           "id": "page",
           "label": "Page"
+        }
+      ]
+    },
+    {
+      "type": "order-list",
+      "name": "Order List",
+      "settings": [
+        {
+          "type": "text",
+          "id": "list_heading",
+          "label": "List Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "list_content",
+          "label": "List Description"
         }
       ]
     },

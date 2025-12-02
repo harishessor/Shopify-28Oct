@@ -44,7 +44,6 @@ Supported variables
     assign show_swatches = show_swatches | default: true, allow_false: true
   endif
 -%}
-
 <product-card class="product-card {% unless product.available %}product-card--sold-out{% endunless %}" {% if reveal %}reveal-on-scroll="true"{% endif %} handle="{{ product.handle | escape }}">
   <div class="product-card__wrapper" >
     {% comment %} {%- if product.media.size > 0 -%}

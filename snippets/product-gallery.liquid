@@ -152,6 +152,21 @@ only way to do it on Shopify right now.
   {%- endif -%}
 
   <div class="product-gallery__image-list">
+
+    {%- comment -%}
+    ----------------------------------------------------------------------------------------------------------------------
+    PRODUCT BADGES
+    ----------------------------------------------------------------------------------------------------------------------
+    {%- endcomment -%}
+    
+    {% if product.metafields.custom.product_badges != nil %}
+    <badge-list class="pdp-badge-list badge-list badge-list--horizontal">
+      {% for product_badge in product.metafields.custom.product_badges.value %}
+        <span class="badge" style="color: {{ product_badge.badge_text_color }}; background-color: {{ product_badge.badge_background_color }};">{{ product_badge.badge_title }}</span>
+      {% endfor %}
+    </badge-list>
+    {% endif %}
+
     {%- comment -%}
     ----------------------------------------------------------------------------------------------------------------------
     CAROUSEL

@@ -39,23 +39,13 @@
 
                 {%- when 'question' -%}
                   {%- if block.settings.question != blank and block.settings.answer != blank -%}
-                    {%- capture question -%}
-                      <div itemprop="name">
-                        {{- block.settings.question -}}
-                      </div>
-                    {%- endcapture -%}
-
                     {%- capture answer -%}
-                      <div class="prose" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <div itemprop="text">
-                          {{- block.settings.answer -}}
-                        </div>
+                      <div class="prose">
+                        {{- block.settings.answer -}}
                       </div>
                     {%- endcapture -%}
 
-                    <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                      {%- render 'accordion', title: question, content: answer, show_title_as_text: true, block: block -%}
-                    </div>
+                    {%- render 'accordion', title: block.settings.question, content: answer, show_title_as_text: true, block: block -%}
                   {%- endif -%}
               {%- endcase -%}
             {%- endfor -%}
@@ -67,7 +57,7 @@
 
   {%- comment -%}We also output the content with JSON microdata for SEO{%- endcomment -%}
 
-  {% comment %} <script type="application/ld+json">
+  <script type="application/ld+json">
     {%- assign question_blocks = section.blocks | where: 'type', 'question' -%}
 
     {
@@ -86,7 +76,7 @@
         {%- endfor -%}
       ]
     }
-  </script> {% endcomment %}
+  </script>
 {%- endif -%}
 
 {% schema %}
